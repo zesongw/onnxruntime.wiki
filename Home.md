@@ -26,6 +26,16 @@ The WebNN EP can be included by adding `--use_webnn`
 
 WebNN does not support minimal build for now.
 
+## Test
+
+Under `js/web` edit `karma.config.js`: 
+1. change `hostname` to `'localhost'` 
+2. add `'--enable-experimental-web-platform-features '` as flag in Chrome
+
+Set the browser with [karma config browser](http://karma-runner.github.io/6.4/config/browsers.html)
+```bash
+npm run test -- suite1 -b webnn --wasm-enable-proxy true --wasm-enable-simd false --wasm-number-threads 1
+```
 ## Usage
 
 The WebNN EP can be used via the JS API
